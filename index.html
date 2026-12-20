@@ -41,6 +41,29 @@ if(matchMedia('(pointer:coarse)').matches){
 <link rel="icon" href="data:,">
   <script type="module" crossorigin src="./index-DKxRoPRc.js"></script>
   <link rel="stylesheet" crossorigin href="./index-C__cxrcH.css">
+<style>
+#wideHelp{display:none}
+.mobile .ready #wideHelp:not([hidden]){position:fixed;display:block;right:var(--right);bottom:var(--base);z-index:3;text-align:right;color:#132943}
+.mobile .ready:has(#wideHelp:not([hidden])) #orbit{display:none}
+#wideToggle{border:1px solid #fff9;border-radius:22px;padding:0 13px;min-height:40px;background:#102e4ee8;color:white;font-size:12px;font-weight:800;gap:7px}
+#wideToggle svg{width:16px;height:16px}
+#wideTip{position:absolute;right:0;bottom:100%;width:min(270px,48vw);margin:0 0 6px;padding:12px;border-radius:12px;background:#fff;box-shadow:0 4px 18px #102e4e26;line-height:1.6;font-size:13px;text-align:left}
+#wideTip strong{display:block;color:#a22755;margin-bottom:3px}
+@media (pointer:coarse) and (max-height:360px){
+  html.mobile .brand small{display:none}
+  html.mobile .brand{min-height:32px}
+  html.mobile body.ready #profile{top:46px;bottom:calc(77px + var(--base))}
+  html.mobile #go{height:36px}
+  html.mobile #faces{margin:2px 0}
+  html.mobile #profile button,html.mobile #profile #roster button{height:clamp(22px,calc((100dvh - 146px - var(--base))/4),36px)}
+  html.mobile #profile #roster button{font-size:12px}
+  html.mobile #profile #roster{margin-bottom:3px}
+  html.mobile .status{padding:3px 8px 5px}
+  html.mobile .selected{min-height:26px}
+  html.mobile #combat,html.mobile #moves{gap:5px}
+  html.mobile #livehint{bottom:var(--base)}
+}
+</style>
 </head>
 <body class="loading" data-pilot="rino">
 <canvas id="view" aria-label="3D機動訓練場" tabindex="0"></canvas>
@@ -106,5 +129,36 @@ if(matchMedia('(pointer:coarse)').matches){
     <button data-key="ControlLeft">下降</button><button data-key="Space">上昇</button><button data-key="KeyJ">攻撃</button>
   </div>
 </div>
+<aside id="wideHelp" hidden>
+  <p id="wideTip" hidden><strong>Safariで画面を広げる</strong>アドレス欄の左にあるページメニューをタップし、「ツールバーを非表示」を選びます。</p>
+  <button id="wideToggle" type="button" aria-controls="wideTip" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg><span>画面を広げる</span></button>
+</aside>
+<script>
+{
+  const root=document.documentElement,box=document.getElementById('wideHelp')
+  const btn=document.getElementById('wideToggle'),tip=document.getElementById('wideTip')
+  const safari=/iPhone|iPad/.test(navigator.userAgent)&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)
+  const full=!!(document.fullscreenEnabled&&root.requestFullscreen)
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches
+  const showTip=open=>{
+    tip.hidden=!open
+    btn.setAttribute('aria-expanded',String(open))
+    btn.querySelector('span').textContent=open?'閉じる':'画面を広げる'
+  }
+  if(!standalone&&(safari||full)&&matchMedia('(pointer:coarse)').matches){
+    box.hidden=false
+    btn.onclick=async()=>{
+      if(!tip.hidden)return showTip(false)
+      if(full){
+        try{await root.requestFullscreen();return}catch{}
+      }
+      if(!safari)tip.textContent='このブラウザでは全画面に切り替えられません。そのまま訓練を開始できます。'
+      showTip(true)
+    }
+    document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!box.contains(e.target))showTip(false)})
+    document.addEventListener('fullscreenchange',()=>{box.hidden=!!document.fullscreenElement})
+  }
+}
+</script>
 </body>
 </html>
