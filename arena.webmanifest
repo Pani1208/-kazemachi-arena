@@ -1,0 +1,11 @@
+{
+  "name": "風待ちアリーナ",
+  "short_name": "風待ちアリーナ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#0b2040",
+  "background_color": "#0b2040",
+  "lang": "ja"
+}
