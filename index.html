@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2040">
+<title>風待ちアリーナ ｜ 空中戦トレーニング</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./index-DKxRoPRc.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-C__cxrcH.css">
+</head>
+<body class="loading" data-pilot="rino">
+<canvas id="view" aria-label="3D機動訓練場" tabindex="0"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gun" viewBox="0 0 100 38"><path fill="currentColor" d="M3 12h15l6-5h13V3h21v4H45v3h27v4h16v-2h9v8h-9v-2H71l-5 5H47l-5 5 2 7h-9l-3-9h-9l-4 9H8l6-14H3z"/><path fill="#142943" d="M25 14h26v3H25zm31 0h4v3h-4z"/></symbol>
+<symbol id="blade" viewBox="0 0 100 38"><path fill="currentColor" d="m3 29 20-6-3-9 5-2 3 7L98 2 84 14 31 25l2 7-5 2-3-7-20 8z"/></symbol>
+</defs></svg>
+<div id="hud">
+  <div id="edges"></div>
+  <header>
+    <div class="brand"><svg viewBox="0 0 62 50" width="53" height="42"><path fill="currentColor" d="M2 5h58L30 45H16l22-30H9zm10 15h21L17 40l-6-10h3l2-3h-1z"/></svg><div>風待ちアリーナ<small>KAZEMACHI ARENA</small></div></div>
+    <div class="clock"><span id="time">00:00</span><small>TRAINING &nbsp; / &nbsp; M2</small></div>
+    <div class="actions"><button id="guide"><kbd>H</kbd> 操作ガイド</button><button id="pause" title="一時停止 (P)" aria-label="一時停止"><svg width="16" height="18" viewBox="0 0 16 18"><path fill="currentColor" d="M2 1h4v16H2zm8 0h4v16h-4z"/></svg></button></div>
+  </header>
+  <div id="target"><div id="enemy"><div><span class="diamond">◆</span> <span id="botName">AKARI</span> <strong id="range">18 m</strong></div><div class="bar"><b id="botHP"></b></div></div>
+    <div id="brackets"><i></i><i></i><i></i><i></i></div><div id="lockState">LOCK ON</div>
+  </div>
+  <div id="direction">▲</div>
+  <div id="reticle"></div><div id="impact"></div><div id="damage"></div>
+  <div id="message" role="status"></div>
+  <div id="livehint"><span id="hint"></span></div>
+  <div class="status">
+    <div class="pilot"><b>P1</b> <strong id="playerName">RINO</strong> <span id="activity">待機中</span></div>
+    <div class="meter"><strong>HP</strong><div class="bar"><b id="hp"></b></div><span id="hpText">1000</span></div>
+    <div class="meter boost"><strong>BOOST</strong><div class="bar"><b id="energy"></b></div><span id="enText">100</span></div>
+  </div>
+  <div class="loadout">
+    <div class="selected"><svg><use id="weaponIcon" href="#gun"/></svg><div><small id="weaponType">RIFLE</small><strong id="weapon">ライフル</strong></div><b id="ammo">12</b><span id="max">/ 12</span></div>
+    <div class="switch"><kbd id="switch">F</kbd> <span id="alt">片刃剣</span>に切替 <svg><use id="altIcon" href="#blade"/></svg></div>
+  </div>
+  <section id="profile">
+    <div id="roster" aria-label="操作キャラクター"><button id="akari">アカリ</button><button id="io">イオ</button><button id="rino">リノ</button><button id="nagi">ナギ</button></div>
+    <small id="pilotNumber">PILOT　/　02</small>
+    <div class="name" id="pilotName">リノ</div>
+    <div class="roman" id="roman">R I N O</div>
+    <div id="line">「先に行くよ。ちゃんとついてきてね！」</div>
+    <div id="faces"><button data-face="open" class="on">笑顔</button><button data-face="neutral">平常</button><button data-face="focus">集中</button><button data-face="wink">ウインク</button><button data-face="grin">大笑い</button><button data-face="pain">被弾</button></div>
+    <div id="lens"><button data-lens="0" class="on">全身</button><button data-lens="1">顔アップ</button><button id="front">正面へ</button></div>
+  </section>
+  <aside id="orbit">↔　上下左右にドラッグで回転　 /　ホイールで拡大</aside>
+  <div id="intro">
+    <button id="go"><svg viewBox="0 0 16 20"><path fill="currentColor" d="M2 0l15 10L1 20z"/></svg>訓練開始 <kbd>ENTER</kbd></button>
+    <label id="opponent">対戦相手（Bot）<select id="rival"></select></label><div id="firsthint">ホイール押し込み または L でロックオン</div>
+  </div>
+  <div id="keys"></div>
+</div>
+<div id="splash">訓練場を準備しています…</div>
+<dialog id="menu">
+  <div class="stripe"></div><small id="overline">TRAINING</small>
+  <h1 id="title">操作ガイド</h1>
+  <p id="summary"></p>
+  <div id="bindings"></div>
+  <div id="buttons"><button id="back">再開</button><button id="studio">モデル確認へ</button><button id="again">最初から</button></div>
+</dialog>
+<div id="rotate">スマホを横向きにしてください</div>
+<div id="touch">
+  <div id="stick" aria-label="移動"><i></i></div>
+  <div id="moves">
+    <button data-key="ShiftLeft">加速</button><button data-key="KeyK">回避</button>
+  </div>
+  <div id="combat">
+    <button data-key="KeyL">ロック</button><button data-key="KeyF">切替</button><button data-key="KeyR">装填</button>
+    <button data-key="ControlLeft">下降</button><button data-key="Space">上昇</button><button data-key="KeyJ">攻撃</button>
+  </div>
+</div>
+</body>
+</html>
