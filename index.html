@@ -3,6 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="風待ちアリーナ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./arena.webmanifest">
+<style>
+@media (pointer:coarse) {
+  html,html body {position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;height:100%;height:100dvh;-webkit-text-size-adjust:100%}
+  html.mobile body:not(:has(dialog[open])) {touch-action:none}
+  html.mobile #hud,html.mobile #touch,html.mobile #view,html.mobile #edges {height:100dvh}
+  html.mobile #hud,html.mobile #touch,html.mobile #view {touch-action:none}
+  html.mobile dialog {touch-action:pan-y;overscroll-behavior:contain;max-height:90dvh}
+  html.mobile body.ready #profile {overscroll-behavior:contain}
+}
+@media (pointer:coarse) and (max-height:320px) {
+  html.mobile body.ready #profile {top:46px;bottom:calc(77px + var(--base))}
+  html.mobile #go {height:36px}
+  html.mobile #faces {margin:2px 0}
+  html.mobile #profile button,html.mobile #profile #roster button {height:clamp(24px,9.4dvh,29px)}
+  html.mobile .brand svg {height:30px}
+}
+</style>
+<script>
+if(matchMedia('(pointer:coarse)').matches){
+  const stopZoom=e=>{if(e.cancelable)e.preventDefault()}
+  for(const name of ['gesturestart','gesturechange','gestureend'])
+    document.addEventListener(name,stopZoom,{passive:false})
+  document.addEventListener('touchmove',e=>{
+    if(e.touches.length>1||!e.target.closest?.('dialog'))stopZoom(e)
+  },{passive:false})
+  document.addEventListener('dblclick',stopZoom,{passive:false})
+}
+</script>
 <meta name="theme-color" content="#0b2040">
 <title>風待ちアリーナ ｜ 空中戦トレーニング</title>
 <link rel="icon" href="data:,">
