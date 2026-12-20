@@ -37,10 +37,8 @@ if(matchMedia('(pointer:coarse)').matches){
 }
 </script>
 <meta name="theme-color" content="#0b2040">
-<title>風待ちアリーナ ｜ 空中戦トレーニング</title>
+<title>風待ちアリーナ ｜ 三連戦</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./index-DKxRoPRc.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-C__cxrcH.css">
 <style>
 #wideHelp{display:none}
 .mobile .ready #wideHelp:not([hidden]){position:fixed;display:block;right:var(--right);bottom:var(--base);z-index:3;text-align:right;color:#132943}
@@ -64,6 +62,8 @@ if(matchMedia('(pointer:coarse)').matches){
   html.mobile #livehint{bottom:var(--base)}
 }
 </style>
+  <script type="module" crossorigin src="./index-B8PlVMEg.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-BjT20Xdr.css">
 </head>
 <body class="loading" data-pilot="rino">
 <canvas id="view" aria-label="3D機動訓練場" tabindex="0"></canvas>
@@ -72,10 +72,11 @@ if(matchMedia('(pointer:coarse)').matches){
 <symbol id="blade" viewBox="0 0 100 38"><path fill="currentColor" d="m3 29 20-6-3-9 5-2 3 7L98 2 84 14 31 25l2 7-5 2-3-7-20 8z"/></symbol>
 </defs></svg>
 <div id="hud">
+  <div id="chain"></div><div id="warning"></div><div id="combo"></div><div id="sparks"></div>
   <div id="edges"></div>
   <header>
     <div class="brand"><svg viewBox="0 0 62 50" width="53" height="42"><path fill="currentColor" d="M2 5h58L30 45H16l22-30H9zm10 15h21L17 40l-6-10h3l2-3h-1z"/></svg><div>風待ちアリーナ<small>KAZEMACHI ARENA</small></div></div>
-    <div class="clock"><span id="time">00:00</span><small>TRAINING &nbsp; / &nbsp; M2</small></div>
+    <div class="clock"><span id="time">00:00</span><small>三連戦</small></div>
     <div class="actions"><button id="guide"><kbd>H</kbd> 操作ガイド</button><button id="pause" title="一時停止 (P)" aria-label="一時停止"><svg width="16" height="18" viewBox="0 0 16 18"><path fill="currentColor" d="M2 1h4v16H2zm8 0h4v16h-4z"/></svg></button></div>
   </header>
   <div id="target"><div id="enemy"><div><span class="diamond">◆</span> <span id="botName">AKARI</span> <strong id="range">18 m</strong></div><div class="bar"><b id="botHP"></b></div></div>
@@ -105,12 +106,12 @@ if(matchMedia('(pointer:coarse)').matches){
   </section>
   <aside id="orbit">↔　上下左右にドラッグで回転　 /　ホイールで拡大</aside>
   <div id="intro">
-    <button id="go"><svg viewBox="0 0 16 20"><path fill="currentColor" d="M2 0l15 10L1 20z"/></svg>訓練開始 <kbd>ENTER</kbd></button>
+    <button id="go"><svg viewBox="0 0 16 20"><path fill="currentColor" d="M2 0l15 10L1 20z"/></svg>三連戦スタート <kbd>ENTER</kbd></button>
     <label id="opponent">対戦相手（Bot）<select id="rival"></select></label><div id="firsthint">ホイール押し込み または L でロックオン</div>
   </div>
   <div id="keys"></div>
 </div>
-<div id="splash">訓練場を準備しています…</div>
+<div id="splash">アリーナを準備しています…</div>
 <dialog id="menu">
   <div class="stripe"></div><small id="overline">TRAINING</small>
   <h1 id="title">操作ガイド</h1>
@@ -122,11 +123,11 @@ if(matchMedia('(pointer:coarse)').matches){
 <div id="touch">
   <div id="stick" aria-label="移動"><i></i></div>
   <div id="moves">
-    <button data-key="ShiftLeft">加速</button><button data-key="KeyK">回避</button>
+    <button data-key="KeyL">ロック</button><button data-key="KeyR">装填</button>
   </div>
   <div id="combat">
-    <button data-key="KeyL">ロック</button><button data-key="KeyF">切替</button><button data-key="KeyR">装填</button>
-    <button data-key="ControlLeft">下降</button><button data-key="Space">上昇</button><button data-key="KeyJ">攻撃</button>
+    <button data-key="ControlLeft">下降</button><button data-key="Space">上昇</button><button data-key="KeyV">突進斬り</button>
+    <button data-key="KeyK">回避</button><button data-key="KeyJ">連射</button>
   </div>
 </div>
 <aside id="wideHelp" hidden>
@@ -152,7 +153,7 @@ if(matchMedia('(pointer:coarse)').matches){
       if(full){
         try{await root.requestFullscreen();return}catch{}
       }
-      if(!safari)tip.textContent='このブラウザでは全画面に切り替えられません。そのまま訓練を開始できます。'
+      if(!safari)tip.textContent='このブラウザでは全画面に切り替えられません。そのまま対戦を開始できます。'
       showTip(true)
     }
     document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!box.contains(e.target))showTip(false)})
